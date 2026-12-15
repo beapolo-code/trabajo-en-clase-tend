@@ -3,18 +3,18 @@
 services:
   Esteban:
     image: ghcr.io/beapolo-code/trabajo-en-clase-tend:9692f256bb2a6c5b534125318e0bf8b2561cb633
-    network:
+    networks:
       - traefik-public
     deploy:
       replicas: 1
-      labels: 
+      labels:
         - "traefik.enable=true"
         - "traefik.http.routers.Esteban.entrypoints=http"
-        - "traefik.http.routers.Esteban.rule=Host(Esteban.byronrm.com)"
+        - "traefik.http.routers.Esteban.rule=Host(`Esteban.byronrm.com`)"
         - "traefik.http.middlewares.Esteban-https-redirect.redirectscheme.scheme=https"
         - "traefik.http.routers.Esteban.middlewares=Esteban-https-redirect"
         - "traefik.http.routers.Esteban-secure.entrypoints=https"
-        - "traefik.http.routers.Esteban-secure.rule=Host(Esteban.byronrm.com)"
+        - "traefik.http.routers.Esteban-secure.rule=Host(`Esteban.byronrm.com`)"
         - "traefik.http.routers.Esteban-secure.tls=true"
         - "traefik.http.routers.Esteban-secure.tls.certresolver=http"
         - "traefik.http.routers.Esteban-secure.service=Esteban"
@@ -23,4 +23,4 @@ services:
 
 networks:
   traefik-public:
-  eternal: true
+    external: true
