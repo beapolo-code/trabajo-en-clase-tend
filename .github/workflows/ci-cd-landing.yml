@@ -56,7 +56,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           password: ${{ secrets.PASSWOR_USER }}
           port: ${{ secrets.VPS_PORT }}
-          source: "Dockerfile,requirements.txt"
+          source: "Dockerfile,stack.yml"
           target: "/home/${{secrets.VPS_USER}}/python"
 
       - name: Desplegar servicios
@@ -70,4 +70,4 @@ jobs:
             echo "Desplegando los servicios"
             cd ~/python
             docker pull ghcr.io/beapolo-code/trabajo-en-clase-tend:9692f256bb2a6c5b534125318e0bf8b2561cb633
-            docker stack deploy -c stack.yml
+            docker stack deploy -c stack.yml cuartoa
