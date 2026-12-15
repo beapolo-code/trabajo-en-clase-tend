@@ -1,4 +1,4 @@
-name: CI/CD Landing Esteban
+﻿name: CI/CD Landing Esteban
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/beapolo-code/ci-cd-esteban
+  IMAGE_NAME: ghcr.io/beapolo-code/trabajo-en-clase-tend
 
 jobs:
   build-and-push:
@@ -33,7 +33,7 @@ jobs:
       - name: Verificar sintaxis de la app
         run: python -m compileall app.py
 
-      - name: Iniciar sesión en GHCR
+      - name: Iniciar sesiÃ³n en GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io

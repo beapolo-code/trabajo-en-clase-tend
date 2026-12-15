@@ -35,6 +35,7 @@ El workflow `.github/workflows/ci-cd-landing.yml`:
 - instala dependencias,
 - valida la sintaxis de `app.py`,
 - construye la imagen Docker,
-- publica la imagen en `ghcr.io/beapolo-code/ci-cd-esteban`.
+- publica la imagen en `ghcr.io/beapolo-code/trabajo-en-clase-tend`.
+
 
 

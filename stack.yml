@@ -1,0 +1,12 @@
+﻿version: "3.8"
+
+services:
+  web:
+    image: ghcr.io/beapolo-code/trabajo-en-clase-tend:latest
+    ports:
+      - "5000:5000"
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
