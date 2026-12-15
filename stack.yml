@@ -1,12 +1,26 @@
-﻿version: "3.8"
+﻿version: "3.9"
 
 services:
-  web:
-    image: ghcr.io/beapolo-code/trabajo-en-clase-tend:latest
-    ports:
-      - "5000:5000"
+  Esteban:
+    image: ghcr.io/beapolo-code/trabajo-en-clase-tend:9692f256bb2a6c5b534125318e0bf8b2561cb633
+    network:
+      - traefik-public
     deploy:
       replicas: 1
-      restart_policy:
-        condition: on-failure
+      labels: 
+        - "traefik.enable=true"
+        - "traefik.http.routers.Esteban.entrypoints=http"
+        - "traefik.http.routers.Esteban.rule=Host(Esteban.byronrm.com)"
+        - "traefik.http.middlewares.Esteban-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.Esteban.middlewares=Esteban-https-redirect"
+        - "traefik.http.routers.Esteban-secure.entrypoints=https"
+        - "traefik.http.routers.Esteban-secure.rule=Host(Esteban.byronrm.com)"
+        - "traefik.http.routers.Esteban-secure.tls=true"
+        - "traefik.http.routers.Esteban-secure.tls.certresolver=http"
+        - "traefik.http.routers.Esteban-secure.service=Esteban"
+        - "traefik.http.services.Esteban.loadbalancer.server.port=5000"
+        - "traefik.docker.network=traefik-public"
 
+networks:
+  traefik-public:
+  eternal: true
