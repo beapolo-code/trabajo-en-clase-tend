@@ -48,3 +48,13 @@ jobs:
           tags: |
             ${{ env.IMAGE_NAME }}:latest
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+      - name: Pasar archivos via scp
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          password: ${{ secrets.PASSWOR_USER }}
+          port: ${{ secrets.VPS_PORT }}
+          source: "Dockerfile,requirements.txt"
+          target: "/home/${{secrets.VPS_USER}}/python"
